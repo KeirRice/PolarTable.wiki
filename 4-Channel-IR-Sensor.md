@@ -3,7 +3,9 @@ The sensors can be used for short range distance measuring or for light/dark col
 
 I plan on using this to build an absolute position encoder.
 
-![Photo of the 4 Channel IR Sensor product](/Documents/Sensor/ir_sensors.jpg)
+![Photo of the 4 Channel IR Sensor product](https://github.com/KeirRice/PolarTable/blob/master/Documents/Sensors/ir_sensors.jpg)
+
+
 
 The breakout board had six male header pins to connect to host the Arduino.
 1. VCC
