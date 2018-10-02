@@ -5,6 +5,14 @@ I plan on using this to build an absolute position encoder.
 
 ![Photo of the 4 Channel IR Sensor product](images/ir_sensors.jpg)
 
+Turns out this device outputs an analog signal in proportion to the amount of light the sensor collects.
+This is really good if you need to get distance values out, but for an encode it's not ideal.
+
+I planned to use the the interrupt pin on the Arduino to detect when we crossed an encoder boundary, but we really need the signal to be digital for that to work. A simple comparator circuit for each channel will let us set a voltage threshold (with a trimpot) above which will output a HIGH signal and below will output a LOW. Then we get to use interrupts again. I'm thinking about using something like a LM339 ic as it has 4 comparators in the one package running off a common voltage.
+
+![Schematic of the circuit](images/ir_sensor_to_digital.png)
+
+The other option would be to just poll the sensors at a fixed rate, but that sounds less efficient to me.
 
 
 The breakout board had six male header pins to connect to host the Arduino.
@@ -31,5 +39,7 @@ Specifications
 * Small board: 25mm x 12mm x 12mm
 * Output Interface: 6-wire (1234: signal output, +: positive supply -: ground)
 
-Documention
+Documentation
 [http://www.energiazero.org/arduino_sensori/4_channel_line_tracker_sensor.pdf](http://www.energiazero.org/arduino_sensori/4_channel_line_tracker_sensor.pdf)
+
+
