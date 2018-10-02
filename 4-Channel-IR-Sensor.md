@@ -3,7 +3,7 @@ The sensors can be used for short range distance measuring or for light/dark col
 
 I plan on using this to build an absolute position encoder.
 
-![Photo of the 4 Channel IR Sensor product](/images/ir_sensors.jpg)
+![Photo of the 4 Channel IR Sensor product](images/ir_sensors.jpg)
 
 
 
