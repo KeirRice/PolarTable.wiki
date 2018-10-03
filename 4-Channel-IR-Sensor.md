@@ -12,8 +12,6 @@ I planned to use the the interrupt pin on the Arduino to detect when we crossed 
 
 ![Schematic of the circuit](images/ir_sensor_to_digital.png)
 
-Update: on closer inspection the board is already running an LM339. I think I will need to take some measurements and understand the the board a bit better before I commit to an approach.
-
 
 The other option would be to just poll the sensors at a fixed rate, but that sounds less efficient to me.
 
@@ -45,4 +43,11 @@ Specifications
 Documentation
 [http://www.energiazero.org/arduino_sensori/4_channel_line_tracker_sensor.pdf](http://www.energiazero.org/arduino_sensori/4_channel_line_tracker_sensor.pdf)
 
+***
+
+On closer inspection the board is already running an LM339. I think I will need to take some measurements and understand the the board a bit better before I commit to an approach.
+
+***
+
+The board is using the LM339 outputs to sink the signal. It also looks to be running without the VCC line connected to the IC?!? I need to check with a voltmeter, maybe the connection is just under the chip...
 
