@@ -1,3 +1,4 @@
+<!-- --- title: SX1509 IO Expander Breakout -->
 SX1509 I/O Expander breakout provides a ready to go wrapper around the SIMTECH SX1509.
 This adds an additional 16 GPIO pins that can be accesed over an I2C connection.
 [Datasheet](https://cdn.sparkfun.com/assets/learn_tutorials/4/3/4/sx150x_789.pdf)
