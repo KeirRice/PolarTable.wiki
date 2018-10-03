@@ -1,0 +1,15 @@
+SX1509 I/O Expander breakout provides a ready to go wrapper around the SIMTECH SX1509.
+This adds an additional 16 GPIO pins that can be accesed over an I2C connection.
+[Datasheet](https://cdn.sparkfun.com/assets/learn_tutorials/4/3/4/sx150x_789.pdf)
+
+Sparkfun has an extensive [tutorial page](https://learn.sparkfun.com/tutorials/sx1509-io-expander-breakout-hookup-guide/all) on the device.
+There is also an Arduino library to make interfacing with the board very easy.
+
+Notes
+* All of the output pins can generate interrupts.
+* Only pins 4-7 and 12-15 can use the LED 'breathe' feature.
+* All pins can do PWM.
+* It has a built in debounce that can be activated per pin. The debounce happens before the interrupt is generated.
+
+Interrupts.
+The board has a single INT out signal that you connect to your Arduino. Use an interrupt enabled pin on the Arduino side like D2 or D3. When you get an interrupt signal you can query the SX1509 and get back a mask of which SX1509 pins generated the original interrupt. Then you can query just the pin value you need.
