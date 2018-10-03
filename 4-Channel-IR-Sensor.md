@@ -12,6 +12,9 @@ I planned to use the the interrupt pin on the Arduino to detect when we crossed 
 
 ![Schematic of the circuit](images/ir_sensor_to_digital.png)
 
+Update: on closer inspection the board is already running an LM339. I think I will need to take some measurements and understand the the board a bit better before I commit to an approach.
+
+
 The other option would be to just poll the sensors at a fixed rate, but that sounds less efficient to me.
 
 
