@@ -1,6 +1,11 @@
+<!-- --- title: SX1509 IO Expander Breakout -->
 SX1509 I/O Expander breakout provides a ready to go wrapper around the SIMTECH SX1509.
 This adds an additional 16 GPIO pins that can be accesed over an I2C connection.
 [Datasheet](https://cdn.sparkfun.com/assets/learn_tutorials/4/3/4/sx150x_789.pdf)
+
+There are at least two versions of the board, the original one from Spark Fun, and a clone by CJMCU. They appear to use the same core design.
+
+![CJMCU board](images/sx1509.jpg)
 
 Sparkfun has an extensive [tutorial page](https://learn.sparkfun.com/tutorials/sx1509-io-expander-breakout-hookup-guide/all) on the device.
 There is also an Arduino library to make interfacing with the board very easy.
