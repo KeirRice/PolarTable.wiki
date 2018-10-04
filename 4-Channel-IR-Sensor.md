@@ -51,9 +51,11 @@ On closer inspection the board is already running an LM339. I think I will need 
 
 The board is using the LM339 outputs to sink the signal. It also looks to be running without the VCC line connected to the IC?!? I need to check with a voltmeter, maybe the connection is just under the chip...
 
-Configuration of photo-diode
+Configuration of phototransistor.
+Phototransistor like a normal transistor have a collector and an emitter, but the base signal is provided by the energy of the photos hitting the doped semiconductor.
 ![Configuration of photo-diode](https://www.electronics-notes.com/images/transistor-phototransistor-common-emitter-circuit-01.svg)
 [www.electronics-notes.com](https://www.electronics-notes.com/articles/electronic_components/transistor/phototransistor-circuits-applications.php)
+In this configuration the signal will go low when photos are detected.
 
 ***
 
