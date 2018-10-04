@@ -54,3 +54,9 @@ The board is using the LM339 outputs to sink the signal. It also looks to be run
 Configuration of photo-diode
 ![Configuration of photo-diode](https://www.electronics-notes.com/images/transistor-phototransistor-common-emitter-circuit-01.svg)
 [www.electronics-notes.com](https://www.electronics-notes.com/articles/electronic_components/transistor/phototransistor-circuits-applications.php)
+
+***
+
+I built up a sample copy of the circuit in LTSpice to try and figure out how it works.
+[Spice diagram of the circuit](images/spice_ir.png)
+I looks like the actual output should be quite sharp. I still don't understand when I see dimming in the D4 indicator LED on the physical device..
