@@ -53,8 +53,11 @@ The board is using the LM339 outputs to sink the signal. It also looks to be run
 
 Configuration of phototransistor.
 Phototransistor like a normal transistor have a collector and an emitter, but the base signal is provided by the energy of the photos hitting the doped semiconductor.
+
 ![Configuration of photo-diode](https://www.electronics-notes.com/images/transistor-phototransistor-common-emitter-circuit-01.svg)
+
 [www.electronics-notes.com](https://www.electronics-notes.com/articles/electronic_components/transistor/phototransistor-circuits-applications.php)
+
 In this configuration the signal will go low when photos are detected.
 
 ***
