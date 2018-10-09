@@ -1,6 +1,6 @@
 # RGB LED Strip Driver
 
-![Photo of LED driver board](images/led_drive.png)
+![Photo of LED driver board](images/led_drive.jpg)
 
 These LED driver are designed to drive a 5m strip of LED lights at up to 12V with the color controlled from an Arduino.
 These drivers can be daisy chained together sharing the control signal and operating on lockstep.
