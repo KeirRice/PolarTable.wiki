@@ -7,4 +7,4 @@ When hooked up as a comparator you put the reference signal in to the - input (I
 The key word to lookup for details is 'hysteresis'.
 [Introduction to op-amps](https://www.renesas.com/sg/en/support/technical-resources/engineer-school/electronic-circuits-03-op-amps-comparator-circuit.html).
 
-![comparator circuit](https://www.electronics-tutorials.ws/wp-content/uploads/2015/05/opamp109.gif)
+![comparator circuit](images/comparator.png)

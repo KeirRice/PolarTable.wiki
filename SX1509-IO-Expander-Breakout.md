@@ -18,3 +18,11 @@ Notes
 
 Interrupts.
 The board has a single INT out signal that you connect to your Arduino. Use an interrupt enabled pin on the Arduino side like D2 or D3. When you get an interrupt signal you can query the SX1509 and get back a mask of which SX1509 pins generated the original interrupt. Then you can query just the pin value you need.
+
+***
+
+The SX1509 is runs at 3.3V this means that you need to provide a logic level conversion from 5v down to 3.3v if you are using an Arduino as an I2C host.
+
+This can be done using a couple of MOS-FET N Channel Enhanced Transistors like the 2N7000 or BSS138
+![Schematic for logic level converter](images/logic-level-converter-schematic.png)
+You can also buy pre-made breakout boards that do this for you, like this on from [Sparkfun](https://www.sparkfun.com/products/12009).
