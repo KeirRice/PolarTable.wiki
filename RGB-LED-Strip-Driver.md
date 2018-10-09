@@ -9,7 +9,7 @@ These drivers can be daisy chained together sharing the control signal and opera
 
 The 2 wide screw terminal is for the power supply.
 The 4 wide terminal is for the output to the LED strip V+, Green, Red, and Blue.
-The 4 wide input is for Clock in (CIN), Data in (DIN), +5V, and GND.
+The 4 wide input is for Clock in (CIN), Data in (DIN), +5V (VCC), and GND.
 
 ## Details
 The board is using a P9813 chip set to manage the serial data from the Arduino and drive transistors to modulate the amount of current to each color channel.
