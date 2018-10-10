@@ -1,6 +1,6 @@
 <!-- --- title: SX1509 IO Expander Breakout -->
 SX1509 I/O Expander breakout provides a ready to go wrapper around the SIMTECH SX1509.
-This adds an additional 16 GPIO pins that can be accesed over an I2C connection.
+This adds an additional 16 GPIO pins that can be accessed over an [I2C](I²C) connection.
 [Datasheet](https://cdn.sparkfun.com/assets/learn_tutorials/4/3/4/sx150x_789.pdf)
 
 There are at least two versions of the board, the original one from Spark Fun, and a clone by CJMCU. They appear to use the same core design.
@@ -21,6 +21,6 @@ The board has a single INT out signal that you connect to your Arduino. Use an i
 
 ***
 
-The SX1509 is runs at 3.3V this means that you need to provide a logic level conversion from 5v down to 3.3v if you are using an Arduino as an I2C host.
+The SX1509 is runs at 3.3V this means that you need to provide a [logic level converter](Logic-Level-Converter) from 5v down to 3.3v if you are using an Arduino as an I2C host.
 
 
