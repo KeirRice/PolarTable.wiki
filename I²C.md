@@ -43,4 +43,4 @@ Once you are wired up and configured run ```i2cdetect -y 1``` to scan the bus fo
 The goto python library for this seems to be ```smbus``` but it's pretty low level. The is also a higher level pure python version called ```smbus2```, though I had trouble installing it. (Try running an upgrade on setuptools before you install it.)
 
 # Voltage
-All devices on the bus need to be running at the same logic voltage level. If you connect a 5V device to a 3.3V device you *will burn it*. To avoid this you can install a bi-directional [logic level converter](Logic-Level-Converter) between the high and low sides.
+All devices on the bus need to be running at the same logic voltage level. If you connect a 5V device to a 3.3V device you **will burn it**. To avoid this you can install a bi-directional [logic level converter](Logic-Level-Converter) between the high and low sides.
