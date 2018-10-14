@@ -3,7 +3,7 @@
 I got hold of a EMACS GIN-6350P server power supply that I want to use as a bench-top supply. I haven't been able to fine any low level documentation. Everything is at the level of how to install it into a redundant power chassis.
 
 ## Specifications
-[Input/output specification](images/emacs_GIN-6350P.jpg)
+![Input/output specification](images/emacs_GIN-6350P.jpg)
 
 Input |   |
 --- | ---
@@ -29,7 +29,7 @@ Total output 350W (max)
 
 ## Connector
 
-[Edge Connector](images/edge_connector.jpg)
+![Edge Connector](images/edge_connector.jpg)
 
 ## Interface
 
