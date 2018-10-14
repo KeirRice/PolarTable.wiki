@@ -58,7 +58,7 @@ Pin | On State | Standby State | Shared Rail | Notes
 19 | 5V |  |  | FanM or FanC or PWR_OK signal?
 20 | 3.3V |  |  | Maybe 3.3 sense signal?
 
-=== From ATX specifications (Version 2.2)
+### From ATX specifications (Version 2.2)
 
 **4.2.1**  FanM  Signal  The FanM signal is an open collector, 2 pulse per revolution tachometer signal from the power supply fan.  The signal stops cycling during a lock rotor state; the level can be either high or low.  This signal allows the system to monitor the power supply for fan speed or failures.  Implementation of this signal would allow a system designer to gracefully power down the system in the case of a critical fan failure.  The monitoring circuit on the motherboard should use a 1k-Ohm to 10k-Ohm pullup resistor for this signal.  The output should be fed into a high impedance gate for the motherboard implementation.  Figure 11 shows a simple illustration of the basic circuit requirements.  If this signal is not implemented on the motherboard, it should not impact the power supply function.
 
