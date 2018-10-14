@@ -33,7 +33,7 @@ Total output 350W (max)
 
 ![My pin numbering](images/pinout.jpg)
 
-The connection is a "Card edge connector" with a pitch of 2.54mm
+The connection is a "Card edge connector" that is 28 connectors top and 28 connectors bottom.
 
 ## Interface
 
