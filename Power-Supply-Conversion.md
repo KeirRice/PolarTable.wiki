@@ -58,9 +58,9 @@ Pin | On State | Standby State | Shared Rail | Notes
 15 | 3.3V | | Y
 16 | 12V | | Z
 17 | 12V | | Z
-18 | 5V |  |  | FanM or FanC or PWR_OK signal?
+18 | 3.3V |  |  | Maybe 3.3 sense signal?
 19 | 5V |  |  | FanM or FanC or PWR_OK signal?
-20 | 3.3V |  |  | Maybe 3.3 sense signal?
+20 | 5V |  |  | FanM or FanC or PWR_OK signal?
 
 ### From ATX specifications (Version 2.2)
 
