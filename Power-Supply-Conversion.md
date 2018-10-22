@@ -31,6 +31,10 @@ Total output 350W (max)
 
 ![Edge Connector](images/edge_connector.jpg)
 
+![My pin numbering](images/pinout.jpg)
+
+The connection is a "Card edge connector" that is 28 connectors top and 28 connectors bottom.
+
 ## Interface
 
 This is my current best guess at the interface.
@@ -54,9 +58,9 @@ Pin | On State | Standby State | Shared Rail | Notes
 15 | 3.3V | | Y
 16 | 12V | | Z
 17 | 12V | | Z
-18 | 5V |  |  | FanM or FanC or PWR_OK signal?
+18 | 3.3V |  |  | Maybe 3.3 sense signal?
 19 | 5V |  |  | FanM or FanC or PWR_OK signal?
-20 | 3.3V |  |  | Maybe 3.3 sense signal?
+20 | 5V |  |  | FanM or FanC or PWR_OK signal?
 
 ### From ATX specifications (Version 2.2)
 
