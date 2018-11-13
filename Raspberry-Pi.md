@@ -11,6 +11,92 @@ For the operating system, I'm using Raspbian GNU/Linux 8.0 (jessie)
 ![Pinout diagram for the Raspberry Pi](images/rpi-pinout.png)  
 [Image by pighixxx](http://www.pighixxx.net/)
 
+### Setup
+
+It was a lot more fiddly than I expected to get access to the GPIO pins. By default, everything is locked down.
+We need to create a new user group and set the correct permissions before we can use them.
+
+Check your settings and see if you have everything enabled you want.  
+`sudo raspi-config`
+
+Create a new user group  
+`sudo groupadd gpio`
+
+Add your user (in the example "pi") to the group  
+`sudo usermod -aG gpio pi`
+
+Set the owner and permissions for the GPIO accessor paths.  
+```
+sudo chgrp gpio /sys/class/gpio/export
+sudo chgrp gpio /sys/class/gpio/unexport
+sudo chmod 775 /sys/class/gpio/export
+sudo chmod 775 /sys/class/gpio/unexport
+```
+
+For each pin you need access to (in the example "4"), you need to 'export' it.  
+Note: We are using the broadcom pin numbers not the physical header numbers.  
+`echo "4" > /sys/class/gpio/export`
+
+Create or edit.
+```
+/lib/udev/rules.d/60-python-pifacecommon.rules
+/lib/udev/rules.d/60-python3-pifacecommon.rules
+```  
+```
+KERNEL=="spidev*", GROUP="spi", MODE="0660"
+SUBSYSTEM=="gpio*", PROGRAM="/bin/sh -c 'chown -R root:gpio /sys/class/gpio && chmod -R 770 /sys/class/gpio; chown -R root:gpio /sys/devices/virtual/gpio && chmod -R 770 /sys/devices/virtual/gpio; chown -R root:gpio /sys/devices/platform/soc/*.gpio/gpio && chmod -R 770 /sys/devices/platform/soc/*.gpio/gpio'"
+```
+[Source](https://www.raspberrypi.org/forums/viewtopic.php?p=806830&sid=f1a15faefbbbba6d22d8988e9ef24f0b#p806830)
+
+
+Restart the device and you should be okay to go.
+
+
+### Other things to try
+
+Create or edit  
+`/etc/udev/rules.d/91-gpio.rules`  
+```  
+SUBSYSTEM=="gpio", KERNEL=="gpiochip*", ACTION=="add", PROGRAM="/bin/sh -c 'chown root:gpio /sys/class/gpio/export /sys/class/gpio/unexport ; chmod 220 /sys/class/gpio/export /sys/class/gpio/unexport'"
+SUBSYSTEM=="gpio", KERNEL=="gpio*", ACTION=="add", PROGRAM="/bin/sh -c 'chown root:gpio /sys%p/active_low /sys%p/direction /sys%p/edge /sys%p/value ; chmod 660 /sys%p/active_low /sys%p/direction /sys%p/edge /sys%p/value'"
+```  
+
+Reload the rule with  
+`sudo udevadm test --action=add /class/gpio`
+[Source](https://www.raspberrypi.org/forums/viewtopic.php?p=734582&sid=392942c6e6ca05012380b4230e70e9d3#p734582)
+
+### Tools
+
+**raspi-gpio**  
+List a bunch of info about the state of the GPIO.  
+```
+sudo raspi-gpio get
+sudo apt-get install raspi-gpio
+```
+
+**pigpio**  
+A deamon for working with GPIO in python. Also comes with a command line util `pigs`.  
+[http://abyz.me.uk/rpi/pigpio/](http://abyz.me.uk/rpi/pigpio/) 
+```
+sudo apt install pigpio
+sudo systemctl enable pigpiod
+sudo systemctl start pigpiod
+```
+
+**RPi.GPIO**  
+Nice python module for accessing GPIO. Is a bit limited when it comes to callback options.  
+[https://pypi.org/project/RPi.GPIO/](https://pypi.org/project/RPi.GPIO/)
+`sudo apt-get install python-rpi.gpio`  
+```
+import RPi.GPIO as GPIO
+pin = 4
+GPIO.setup(pin, GPIO.OUT, GPIO.PUD_OFF)
+x = GPIO.input(pin)
+value = not x
+GPIO.output(pin, value)
+```
+
+
 ## I2C
 
 The BCM2835 has hardware support for I2C in both Master and Slave modes. Unfortunately the early model Raspberry Pi models only take advantage of the Master mode.  
