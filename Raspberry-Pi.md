@@ -13,7 +13,9 @@ For the operating system, I'm using Raspbian GNU/Linux 8.0 (jessie)
 
 ### Setup
 
-It was a lot more fiddly than I expected to get access to the GPIO pins. By default, everything is locked down.
+It was a lot more fiddly than I expected to get access to the GPIO pins. By default, everything is locked down.  
+I was able to get pigpio to read values, but I couldn't write or set any pullup states. It was throwing this error  
+```pigpio.error: 'no permission to update GPIO'```  
 We need to create a new user group and set the correct permissions before we can use them.
 
 Check your settings and see if you have everything enabled you want.  
@@ -96,7 +98,7 @@ pi.write(pin, value)
 
 **RPi.GPIO**  
 Nice python module for accessing GPIO. Is a bit limited when it comes to callback options.  
-[https://pypi.org/project/RPi.GPIO/](https://pypi.org/project/RPi.GPIO/)
+[https://pypi.org/project/RPi.GPIO/](https://pypi.org/project/RPi.GPIO/)  
 `sudo apt-get install python-rpi.gpio`  
 ```
 import RPi.GPIO as GPIO
@@ -110,12 +112,9 @@ GPIO.output(pin, value)
 
 ## I2C
 
-The BCM2835 has hardware support for I2C in both Master and Slave modes. Unfortunately the early model Raspberry Pi models only take advantage of the Master mode.  
-[Source](https://elinux.org/RPi_BCM2835_GPIOs)  
-[Source](https://www.raspberrypi.org/forums/viewtopic.php?f=44&t=44482)
+The BCM2835 has hardware support for I2C in both Master and Slave modes. Unfortunately the early model Raspberry Pi models only take advantage of the Master mode. <sup>[3](#myfootnote3)</sup> <sup>[4](#myfootnote4)</sup>  
 
-Even if the hardware was connected there are also limitations at the kernel layer of Raspbian.  
-[Source](https://www.raspberrypi.org/forums/viewtopic.php?t=87804)
+Even if the hardware was connected there are also limitations at the kernel layer of Raspbian.<sup>[5](#myfootnote5)</sup>  
 
 The options for my project are to:
 1. Redesign the system so the Arduino is in slave mode.
@@ -140,7 +139,9 @@ The options for my project are to:
 
 
 ***
-**NOTES**
-<a name="myfootnote1">1</a>: [https://www.raspberrypi.org/forums/viewtopic.php?p=806830&sid=f1a15faefbbbba6d22d8988e9ef24f0b#p806830](https://www.raspberrypi.org/forums/viewtopic.php?p=806830&sid=f1a15faefbbbba6d22d8988e9ef24f0b#p806830)
-
-<a name="myfootnote2">2</a>: [https://www.raspberrypi.org/forums/viewtopic.php?p=734582&sid=392942c6e6ca05012380b4230e70e9d3#p734582](https://www.raspberrypi.org/forums/viewtopic.php?p=734582&sid=392942c6e6ca05012380b4230e70e9d3#p734582)
+## NOTES
+<a name="myfootnote1">1</a>: [https://www.raspberrypi.org/forums/viewtopic.php?p=806830&sid=f1a15faefbbbba6d22d8988e9ef24f0b#p806830](https://www.raspberrypi.org/forums/viewtopic.php?p=806830&sid=f1a15faefbbbba6d22d8988e9ef24f0b#p806830)  
+<a name="myfootnote2">2</a>: [https://www.raspberrypi.org/forums/viewtopic.php?p=734582&sid=392942c6e6ca05012380b4230e70e9d3#p734582](https://www.raspberrypi.org/forums/viewtopic.php?p=734582&sid=392942c6e6ca05012380b4230e70e9d3#p734582)  
+<a name="myfootnote3">3</a>: [https://elinux.org/RPi_BCM2835_GPIOs](https://elinux.org/RPi_BCM2835_GPIOs)  
+<a name="myfootnote4">4</a>: [https://www.raspberrypi.org/forums/viewtopic.php?f=44&t=44482](https://www.raspberrypi.org/forums/viewtopic.php?f=44&t=44482)  
+<a name="myfootnote5">5</a>: [https://www.raspberrypi.org/forums/viewtopic.php?t=87804](https://www.raspberrypi.org/forums/viewtopic.php?t=87804)  
