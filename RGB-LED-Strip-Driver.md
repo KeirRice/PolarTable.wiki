@@ -49,3 +49,10 @@ void loop() {
   delay(500);
 }
 ```
+
+## Performance
+
+If you use pins backed with hardware SPI the FastLED library will use hardware rather than bit bashing for the communication.
+
+On the Arduino Uno or Duemilanove that is ```pin 11``` for data and ```pin 13``` for the clock.
+[SPI docs](https://www.arduino.cc/en/Reference/SPI)

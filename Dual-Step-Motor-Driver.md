@@ -29,8 +29,8 @@ Pass through headers for UART and IIC communication protocol, but the board itse
 
 ## Arduino Socket definition
 
-| Pin |  Description  |
-|-----|---------------|
+| Pin |  Description  | Notes |
+|-----|---------------| --- |
 | D0  | UART_Rx       |
 | D1  | UART_Tx       |
 | D2  | X Step        |
@@ -45,10 +45,10 @@ Pass through headers for UART and IIC communication protocol, but the board itse
 | D11 | -             |
 | D12 | -             |
 | D13 | -             |
-| A0  | ENY           |
-| A1  | SLEEPY        |
-| A2  | ENX           |
-| A3  | SLEEPX        |
+| A0  | ENY           | Active-low
+| A1  | SLEEPY        | Active-low
+| A2  | ENX           | Active-low
+| A3  | SLEEPX        | Active-low
 | A4  | IIC_SCL       |
 | A5  | IIC_SDA       |
 
@@ -56,3 +56,10 @@ The board uses nearly all of the GPIO ports on the Arduino!
 Only D10 through D13 are free.
 
 [Board Schematic](ftp://imall.iteadstudio.com/IM120417015_Dual_Step_motor_driver/SCH_IM120417015_Dual_Step_motor_driver_shield.pdf)
+
+## Enable
+Enable Input (!ENABLE). This active-low input enables all of the outputs. Pull this ```HIGH``` to turn off the holding current going out to the motors.
+
+## Sleep
+Sleep Mode (!SLEEP). An active-low control input used to minimize power consumption when not in use.
+This disables much of the internal circuitry including the outputs. Pull this ```HIGH``` to for normal operation and startup of the device in the home position.
