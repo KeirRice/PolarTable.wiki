@@ -34,7 +34,7 @@ sudo chmod 775 /sys/class/gpio/unexport
 ```
 
 For each pin you need access to (in the example "4"), you need to 'export' it.  
-Note: We are using the broadcom pin numbers not the physical header numbers.  
+Note: We are using the broadcom pin numbers not the physical header numbers.<sup>[1](#myfootnote1)</sup>  
 `echo "4" > /sys/class/gpio/export`
 
 Create or edit.
@@ -46,15 +46,13 @@ Create or edit.
 KERNEL=="spidev*", GROUP="spi", MODE="0660"
 SUBSYSTEM=="gpio*", PROGRAM="/bin/sh -c 'chown -R root:gpio /sys/class/gpio && chmod -R 770 /sys/class/gpio; chown -R root:gpio /sys/devices/virtual/gpio && chmod -R 770 /sys/devices/virtual/gpio; chown -R root:gpio /sys/devices/platform/soc/*.gpio/gpio && chmod -R 770 /sys/devices/platform/soc/*.gpio/gpio'"
 ```  
-[Source](https://www.raspberrypi.org/forums/viewtopic.php?p=806830&sid=f1a15faefbbbba6d22d8988e9ef24f0b#p806830)
-
 
 Restart the device and you should be okay to go.
 
 
 ### Other things to try
 
-Create or edit  
+Create or edit<sup>[2](#myfootnote2)</sup>  
 `/etc/udev/rules.d/91-gpio.rules`  
 ```  
 SUBSYSTEM=="gpio", KERNEL=="gpiochip*", ACTION=="add", PROGRAM="/bin/sh -c 'chown root:gpio /sys/class/gpio/export /sys/class/gpio/unexport ; chmod 220 /sys/class/gpio/export /sys/class/gpio/unexport'"
@@ -63,7 +61,7 @@ SUBSYSTEM=="gpio", KERNEL=="gpio*", ACTION=="add", PROGRAM="/bin/sh -c 'chown ro
 
 Reload the rule with  
 `sudo udevadm test --action=add /class/gpio`  
-[Source](https://www.raspberrypi.org/forums/viewtopic.php?p=734582&sid=392942c6e6ca05012380b4230e70e9d3#p734582)
+
 
 ### Tools
 
@@ -141,8 +139,8 @@ The options for my project are to:
 
 
 
+***
+**NOTES**
+<a name="myfootnote1">1</a>: [https://www.raspberrypi.org/forums/viewtopic.php?p=806830&sid=f1a15faefbbbba6d22d8988e9ef24f0b#p806830](https://www.raspberrypi.org/forums/viewtopic.php?p=806830&sid=f1a15faefbbbba6d22d8988e9ef24f0b#p806830)
 
-
-
-
-
+<a name="myfootnote2">2</a>: [https://www.raspberrypi.org/forums/viewtopic.php?p=734582&sid=392942c6e6ca05012380b4230e70e9d3#p734582](https://www.raspberrypi.org/forums/viewtopic.php?p=734582&sid=392942c6e6ca05012380b4230e70e9d3#p734582)
