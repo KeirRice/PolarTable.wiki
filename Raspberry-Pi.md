@@ -62,7 +62,7 @@ SUBSYSTEM=="gpio", KERNEL=="gpio*", ACTION=="add", PROGRAM="/bin/sh -c 'chown ro
 ```  
 
 Reload the rule with  
-`sudo udevadm test --action=add /class/gpio`
+`sudo udevadm test --action=add /class/gpio`  
 [Source](https://www.raspberrypi.org/forums/viewtopic.php?p=734582&sid=392942c6e6ca05012380b4230e70e9d3#p734582)
 
 ### Tools
