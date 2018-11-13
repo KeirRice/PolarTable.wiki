@@ -8,16 +8,16 @@ For the operating system, I'm using Raspbian GNU/Linux 8.0 (jessie)
 
 ## GPIO
 
-![Pinout diagram for the Raspberry Pi](images/rpi-pinout.png)
+![Pinout diagram for the Raspberry Pi](images/rpi-pinout.png)  
 [Image by pighixxx](http://www.pighixxx.net/)
 
 ## I2C
 
-The BCM2835 has hardware support for I2C in both Master and Slave modes. Unfortunately the early model Raspberry Pi models only take advantage of the Master mode.
-[Source](https://elinux.org/RPi_BCM2835_GPIOs)
+The BCM2835 has hardware support for I2C in both Master and Slave modes. Unfortunately the early model Raspberry Pi models only take advantage of the Master mode.  
+[Source](https://elinux.org/RPi_BCM2835_GPIOs)  
 [Source](https://www.raspberrypi.org/forums/viewtopic.php?f=44&t=44482)
 
-Even if the hardware was connected there are also limitations at the kernel layer of Raspbian.
+Even if the hardware was connected there are also limitations at the kernel layer of Raspbian.  
 [Source](https://www.raspberrypi.org/forums/viewtopic.php?t=87804)
 
 The options for my project are to:
