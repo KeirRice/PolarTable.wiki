@@ -45,7 +45,7 @@ Create or edit.
 ```
 KERNEL=="spidev*", GROUP="spi", MODE="0660"
 SUBSYSTEM=="gpio*", PROGRAM="/bin/sh -c 'chown -R root:gpio /sys/class/gpio && chmod -R 770 /sys/class/gpio; chown -R root:gpio /sys/devices/virtual/gpio && chmod -R 770 /sys/devices/virtual/gpio; chown -R root:gpio /sys/devices/platform/soc/*.gpio/gpio && chmod -R 770 /sys/devices/platform/soc/*.gpio/gpio'"
-```
+```  
 [Source](https://www.raspberrypi.org/forums/viewtopic.php?p=806830&sid=f1a15faefbbbba6d22d8988e9ef24f0b#p806830)
 
 
@@ -81,6 +81,19 @@ A deamon for working with GPIO in python. Also comes with a command line util `p
 sudo apt install pigpio
 sudo systemctl enable pigpiod
 sudo systemctl start pigpiod
+```
+
+```
+import pigpio
+pin = 4
+pi = pigpio.pi()             # exit script if no connection to daemon
+if not pi.connected:
+    raise RuntimeError('No Connection')
+pi.set_mode(pin, pigpio.OUTPUT)
+pi.set_pull_up_down(pin, pigpio.PUD_OFF)
+x = pi.read(pin)
+value = not x
+pi.write(pin, value)
 ```
 
 **RPi.GPIO**  
