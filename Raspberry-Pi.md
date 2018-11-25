@@ -11,6 +11,15 @@ For the operating system, I'm using Raspbian GNU/Linux 8.0 (jessie)
 ![Pinout diagram for the Raspberry Pi](images/rpi-pinout.png)  
 [Image by pighixxx](http://www.pighixxx.net/)
 
+
+### Limits
+
+* Never sink more than 16 mA on a pin.
+* Never draw more than 2 mA on a pin.
+
+[https://www.circuits.dk/everything-about-raspberry-gpio/](https://www.circuits.dk/everything-about-raspberry-gpio/)
+
+
 ### Setup
 
 It was a lot more fiddly than I expected to get access to the GPIO pins. By default, everything is locked down.  
